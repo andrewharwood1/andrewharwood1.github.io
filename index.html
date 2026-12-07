@@ -177,7 +177,7 @@
       transform: translateY(-2px);
     }
 
-    /* ── ABOUT ───────────────────────────────────────── */
+/* ── ABOUT ───────────────────────────────────────── */
     .about-top {
       display: flex;
       gap: 2.5rem;
@@ -186,25 +186,33 @@
       margin-bottom: 2rem;
     }
 
+    .about-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .about-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--blue);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
     .about-photo {
       width: 200px;
       height: 300px;
       object-fit: cover;
       border-radius: 4px;
       border: 3px solid var(--blue);
-      flex-shrink: 0;
     }
 
-        .about-photo-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .about-name {
-      margin-top: 0;
-      margin-bottom: 0.75rem;
-      text-align: center;
+    .about-intro {
+      flex: 1;
+      min-width: 280px;
     }
 
     .about-intro blockquote {
@@ -223,7 +231,7 @@
     }
 
     .about-blurb { line-height: 1.9; font-size: 1rem; }
-
+    
     /* ── RESEARCH ────────────────────────────────────── */
     .research-card {
       background: var(--light);
@@ -422,8 +430,10 @@
     <h2 class="section-title">About</h2>
 
     <div class="about-top">
-      <h3 class="about-name">Andrew Harwood</h3>
-      <img class="about-photo" src="assets/professional.jpg" alt="Professional photo" />
+      <div class="about-photo-col">
+        <h3 class="about-name">Andrew Harwood</h3>
+        <img class="about-photo" src="assets/professional.jpg" alt="Professional photo" />
+      </div>
 
       <div class="about-intro">
         <blockquote>
