@@ -177,7 +177,7 @@
       transform: translateY(-2px);
     }
 
-/* ── ABOUT ───────────────────────────────────────── */
+    /* ── ABOUT ───────────────────────────────────────── */
     .about-top {
       display: flex;
       gap: 2.5rem;
@@ -231,8 +231,53 @@
     }
 
     .about-blurb { line-height: 1.9; font-size: 1rem; }
-    
+
     /* ── RESEARCH ────────────────────────────────────── */
+    .research-layout-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .poster-card {
+      background: var(--light);
+      border-radius: 6px;
+      padding: 1.5rem;
+      border-top: 5px solid var(--blue);
+      box-shadow: 0 4px 16px rgba(0, 33, 165, 0.08);
+      position: sticky;
+      top: 84px;
+    }
+
+    .poster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .poster-header h2 {
+      font-size: 1.25rem;
+      color: var(--blue);
+      margin: 0;
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 33, 165, 0.12);
+    }
+
     .research-card {
       background: var(--light);
       border-radius: 6px;
@@ -384,12 +429,22 @@
     }
 
     /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 960px) {
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+      .poster-card {
+        position: static;
+      }
+    }
+
     @media (max-width: 600px) {
       nav { padding: 0 1rem; }
       .nav-links li a { padding: 0.4rem 0.65rem; font-size: 0.85rem; }
       #home h1 { font-size: 1.9rem; }
       .about-top { flex-direction: column; align-items: center; }
       .research-card { padding: 1.5rem; }
+      .poster-card { padding: 1.25rem; }
       .cv-viewer { height: 550px; }
     }
   </style>
@@ -463,66 +518,79 @@
 
 <!-- ══ RESEARCH ════════════════════════════════════════ -->
 <section id="research" class="page-section">
-  <div class="section-inner">
+  <div class="research-layout-wrap">
     <h2 class="section-title">Research</h2>
 
-    <div class="research-card">
-      <h2>Characterizing Spatial Morphology of Fossilized Bryozoan Colonies Using Lattice Structure</h2>
-
-      <div class="research-meta">
-        <div class="meta-item">
-          <label>Researcher</label>
-          <span>Andrew Harwood</span>
+    <div class="research-grid">
+      <!-- LEFT: Poster Card -->
+      <div class="poster-card">
+        <div class="poster-header">
+          <h2>Project Overview</h2>
+          <a class="download-btn" href="assets/poster.pdf" target="_blank" rel="noopener">Full Poster (.pdf)</a>
         </div>
-        <div class="meta-item">
-          <label>Principal Investigator</label>
-          <span>Professor BingKan Xue, Department of Physics, University of Florida</span>
-        </div>
-        <div class="meta-item">
-          <label>Collaborator</label>
-          <span>Professor Arthur Porto, Florida Museum of Natural History, University of Florida</span>
-        </div>
-        <div class="meta-item">
-          <label>Department</label>
-          <span>Department of Physics, University of Florida</span>
-        </div>
-        <div class="meta-item">
-          <label>Project Start Date</label>
-          <span>November 2024</span>
-        </div>
+        <a href="assets/poster.pdf" target="_blank" rel="noopener">
+          <img class="poster-img" src="assets/poster.jpg" alt="preview" />
+        </a>
       </div>
 
-      <figure class="research-image-wrap">
-        <img src="assets/research.jpg" alt="An example image of a bryozoan sample and its corresponding order parameter curve.
-          The peak at n=6 indicates that this bryozoan colony can be described as a hexagonal lattice structure." />
-        <figcaption>An example image of a bryozoan sample and its corresponding orientational order parameter curve.
-          The peak at n=6 indicates that this bryozoan colony can be described as a predominantly hexagonal lattice structure.
-        </figcaption>
-      </figure>
+      <!-- RIGHT: Existing Text / Figure Card -->
+      <div class="research-card">
+        <h2>Characterizing Spatial Morphology of Fossilized Bryozoan Colonies Using Lattice Structure</h2>
 
-      <h3>Research Focus &amp; Project Responsibilities</h3>
-      <p>
-        Bryozoans are a diverse phylum of colonial marine invertebrates commonly found
-        encrusting rock surfaces. They are of great interest to biologists because of their extensive fossil
-        record dating to the Jurassic period, which shows enormous species diversity. UF’s museum has
-        a significant collection of these samples, yet many remain unidentified since special expertise
-        and tedious labor are required. Recent efforts have focused on developing AI-based automated
-        methods for species identification, which typically only analyze single objects within images.
-        However, in colonial organisms like bryozoans, the spatial arrangement of individuals (called
-        zooids) in a colony provides critical information for species identification. Currently, there are no
-        quantitative methods for characterizing a colony’s spatial morphology. To address this, I
-        use methods from solid-state physics to characterize the lattice structure of bryozoan
-        colonies, enabling AI algorithms to identify spatial structure at the population level.
-      </p>
-      <br>
-      <p>
-        My responsibilities are to develop new ideas and methods for quantitative analysis of bryozoans and to adapt them into functioning code. Thus
-        far, I have developed methods using reciprocal lattice analysis, Fourier image analysis, Voronoi and centroidal dual mesh
-        partitions, and orientational order parameters. It is my job to understand the technicalities of translating
-        crystal lattice theory into functional code adapted for amorphous crystals such as digitized bryozoan samples.
-      </p>
+        <div class="research-meta">
+          <div class="meta-item">
+            <label>Researcher</label>
+            <span>Andrew Harwood</span>
+          </div>
+          <div class="meta-item">
+            <label>Principal Investigator</label>
+            <span>Professor BingKan Xue, Department of Physics, University of Florida</span>
+          </div>
+          <div class="meta-item">
+            <label>Collaborator</label>
+            <span>Professor Arthur Porto, Florida Museum of Natural History, University of Florida</span>
+          </div>
+          <div class="meta-item">
+            <label>Department</label>
+            <span>Department of Physics, University of Florida</span>
+          </div>
+          <div class="meta-item">
+            <label>Project Start Date</label>
+            <span>November 2024</span>
+          </div>
+        </div>
+
+        <figure class="research-image-wrap">
+          <img src="assets/research.jpg" alt="An example image of a bryozoan sample and its corresponding order parameter curve.
+            The peak at n=6 indicates that this bryozoan colony can be described as a hexagonal lattice structure." />
+          <figcaption>An example image of a bryozoan sample and its corresponding orientational order parameter curve.
+            The peak at n=6 indicates that this bryozoan colony can be described as a predominantly hexagonal lattice structure.
+          </figcaption>
+        </figure>
+
+        <h3>Research Focus &amp; Project Responsibilities</h3>
+        <p>
+          Bryozoans are a diverse phylum of colonial marine invertebrates commonly found
+          encrusting rock surfaces. They are of great interest to biologists because of their extensive fossil
+          record dating to the Jurassic period, which shows enormous species diversity. UF’s museum has
+          a significant collection of these samples, yet many remain unidentified since special expertise
+          and tedious labor are required. Recent efforts have focused on developing AI-based automated
+          methods for species identification, which typically only analyze single objects within images.
+          However, in colonial organisms like bryozoans, the spatial arrangement of individuals (called
+          zooids) in a colony provides critical information for species identification. Currently, there are no
+          quantitative methods for characterizing a colony’s spatial morphology. To address this, I
+          use methods from solid-state physics to characterize the lattice structure of bryozoan
+          colonies, enabling AI algorithms to identify spatial structure at the population level.
+        </p>
+        <br>
+        <p>
+          My responsibilities are to develop new ideas and methods for quantitative analysis of bryozoans and to adapt them into functioning code. Thus
+          far, I have developed methods using reciprocal lattice analysis, Fourier image analysis, Voronoi and centroidal dual mesh
+          partitions, and orientational order parameters. It is my job to understand the technicalities of translating
+          crystal lattice theory into functional code adapted for amorphous crystals such as digitized bryozoan samples.
+        </p>
+      </div>
     </div>
-
   </div>
 </section>
 
