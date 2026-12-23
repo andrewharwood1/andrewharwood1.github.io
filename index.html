@@ -233,6 +233,109 @@
     .about-blurb { line-height: 1.9; font-size: 1rem; }
 
     /* ── RESEARCH ────────────────────────────────────── */
+    .research-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .presentations-card {
+      background: var(--light);
+      border-radius: 6px;
+      padding: 1.5rem;
+      border-top: 5px solid var(--blue);
+      box-shadow: 0 4px 16px rgba(0, 33, 165, 0.08);
+    }
+
+    .presentations-card > h2 {
+      font-size: 1.45rem;
+      color: var(--blue);
+      margin-bottom: 1.25rem;
+    }
+
+    .presentations-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .presentation-item {
+      background: var(--white);
+      border: 1px solid rgba(0, 33, 165, 0.12);
+      border-left: 4px solid var(--orange);
+      border-radius: 4px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .presentation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .presentation-header h3 {
+      font-size: 1.05rem;
+      color: var(--blue);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .presentation-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      background: rgba(250, 70, 22, 0.08);
+      border: 1px solid rgba(250, 70, 22, 0.3);
+      border-radius: 20px;
+      padding: 0.2rem 0.65rem;
+      white-space: nowrap;
+    }
+
+    .presentation-meta {
+      font-size: 0.88rem;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 0.6rem;
+    }
+
+    .presentation-desc {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .presentation-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .presentation-gallery figure {
+      margin: 0;
+    }
+
+    .presentation-gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 33, 165, 0.12);
+      display: block;
+    }
+
+    .presentation-gallery figcaption {
+      font-size: 0.8rem;
+      color: #666;
+      font-style: italic;
+      margin-top: 0.35rem;
+    }
+
     .research-layout-wrap {
       max-width: 98%;
       margin: 0 auto;
@@ -456,7 +559,7 @@
     <li><a href="#" onclick="return showSection('about')"    id="tab-about">About</a></li>
     <li><a href="#" onclick="return showSection('research')" id="tab-research">Research</a></li>
     <li><a href="#" onclick="return showSection('cv')"       id="tab-cv">Curriculum Vitae</a></li>
-    <li><a href="#" onclick="return showSection('other')"    id="tab-other">Poetry & More</a></li>
+    <li><a href="#" onclick="return showSection('other')"    id="tab-other">Poetry &amp; More</a></li>
   </ul>
 </nav>
 
@@ -507,8 +610,9 @@
       Through my research in biophysics, I have experienced firsthand the fundamental connections between different areas of physics.
       Applying mathematical techniques from solid-state physics to biological systems has allowed me to quantify traits that have been, thus far,
       treated qualitatively. I have also experienced the importance of interdisciplinary research; the tools I bring to biology from physics have developed into
-      new and robust methods, and thus, alternate ways of thinking about the same systems. While my current research has a biophysics flavor, I am
-      generally interested in condensed matter systems. Furthermore, as we press forward in the age of AI, I use convolutional classification neural
+      new and robust methods, and thus, alternate ways of thinking about the same systems. I am generally interested in condensed matter and living matter systems. In particular,
+      I focus on using quantitative biology and data-driven analysis of living systems to quantify biological phenomena, thereby providing insight into biological function, ecology,
+      and evolution. Furthermore, as we press forward in the age of AI, I use convolutional classification neural
       networks in my research.
     </p>
   </div>
@@ -520,15 +624,84 @@
     <h2 class="section-title">Research</h2>
 
     <div class="research-grid">
-      <!-- LEFT: Poster Card -->
-      <div class="poster-card">
-        <div class="poster-header">
-          <h2>Project Overview</h2>
-          <a class="download-btn" href="assets/poster.pdf" target="_blank" rel="noopener">Full Poster (.pdf)</a>
+<!-- LEFT: Poster Card + Presentations -->
+      <div class="research-left-col">
+        <div class="poster-card">
+          <div class="poster-header">
+            <h2>Project Overview</h2>
+            <a class="download-btn" href="assets/poster.pdf" target="_blank" rel="noopener">Full Poster (.pdf)</a>
+          </div>
+          <a href="assets/poster.pdf" target="_blank" rel="noopener">
+            <img class="poster-img" src="assets/poster.jpg" alt="preview" />
+          </a>
         </div>
-        <a href="assets/poster.pdf" target="_blank" rel="noopener">
-          <img class="poster-img" src="assets/poster.jpg" alt="preview" />
-        </a>
+
+        <div class="presentations-card">
+          <h2>Presentations</h2>
+
+          <div class="presentations-list">
+            <!-- Presentation 1 (with optional photo gallery) -->
+            <article class="presentation-item">
+              <div class="presentation-header">
+                <h3>Characterizing Spatial Morphology of Fossilized Bryozoan Colonies Using Lattice Structure</h3>
+                <span class="presentation-badge">Runner-up, Best Student Talk</span>
+              </div>
+              <p class="presentation-meta">
+                19th Larwood Symposium, International Bryozoology Association, University of Oslo, Oslo, Norway, June 2026
+              </p>
+              <p class="presentation-desc">
+                At the Larwood Symposium of Bryozoology, I presented our quantitative method using n-atic orientational order parameters to characterize spatial morphology in bryozoan colonies.
+                I also had the opportunity to meet with and discuss research with many bryozoologists, which provided valuable interdisciplinary research guidance and biological insight for our quantitative methods.
+              </p>
+
+              <!-- Optional photos: delete this div if you don't want images for this talk -->
+              <div class="presentation-gallery">
+                <figure>
+                  <img src="assets/larwood-group.jpg" alt="Larwood Symposium Group Photo" loading="lazy" />
+                  <figcaption>Group Photo, Credit: Hans Arne Nakrem and Eva Lyngbakken</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/larwood-pres.jpg" alt="Presenting at the Larwood Symposium" loading="lazy" />
+                  <figcaption>Presentation</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- Presentation 2 -->
+            <article class="presentation-item">
+              <div class="presentation-header">
+                <h3>From Brillouin Zones to Bryozoans: Classifying Living Crystals Using Lattice Structure</h3>
+                <span class="presentation-badge">Talk</span>
+              </div>
+              <p class="presentation-meta">
+                Biophysics Seminar, Department of Physics, UF, October 2026
+              </p>
+            </article>
+
+            <!-- Presentation 3 -->
+            <article class="presentation-item">
+              <div class="presentation-header">
+                <h3>Characterizing Bryozoan Colony Structure Using Crystal Lattice Theory</h3>
+                <span class="presentation-badge">Poster</span>
+              </div>
+              <p class="presentation-meta">
+                Fall Research Symposium, Center for Undergraduate Research, UF, November 2026
+              </p>
+            </article>
+
+            <!-- Presentation 4 -->
+            <article class="presentation-item">
+              <div class="presentation-header">
+                <h3>Characterizing Bryozoan Colony Structure Using Crystal Lattice Theory</h3>
+                <span class="presentation-badge">Poster</span>
+              </div>
+              <p class="presentation-meta">
+                Graduate Poster Session, Department of Physics, UF, December 2026
+              </p>
+            </article>
+
+          </div>
+        </div>
       </div>
 
       <!-- RIGHT: Existing Text / Figure Card -->
@@ -549,7 +722,7 @@
             <span>Professor Arthur Porto, Florida Museum of Natural History, University of Florida</span>
           </div>
           <div class="meta-item">
-            <label>Department</label>
+            <label>Location</label>
             <span>Department of Physics, University of Florida</span>
           </div>
           <div class="meta-item">
